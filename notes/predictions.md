@@ -25,3 +25,11 @@ My course level: up to 13.9 (confirmed by me).
 - Subscribers who joined in the last 30 days (hand count): 7.
 - First Monday of December 2026: 2026-12-07.
 - First Monday of the following month: 2027-01-04.
+
+## Step 3 — The 30th of February
+
+My course level: up to 13.10 (confirmed by me).
+
+- Will Mailroom crash on `2026-02-30`? Yes, because it is not a valid calendar date.
+- Predicted last error line: `ValueError: day is out of range for month`.
+- Predicted function named: the date-parsing code, `date.fromisoformat()` or our date-parsing function, depending on how the code is written.
