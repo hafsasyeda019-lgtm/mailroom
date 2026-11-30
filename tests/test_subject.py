@@ -35,3 +35,9 @@ def test_subject_with_leading_spaces_has_one_problem():
 
 def test_subject_with_spaces_after_colon_has_no_problems():
     assert check_subject(make_issue("Subject:    Fresh tea picks")) == []
+
+
+def test_emoji_subject_length_uses_python_len():
+    subject = "👍🏽 Thanks for joining"
+    assert len(subject) == 21
+    assert check_subject(make_issue(f"Subject: {subject}")) == []

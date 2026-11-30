@@ -91,3 +91,24 @@ How to catch assumptions before writing tests:
 - Confirm expected behavior before creating tests.
 
 Key lesson: Tests should verify agreed requirements, not silently turn our assumptions into rules.
+
+## Step 7 — How long is an emoji?
+
+My course level: up to 13.12.
+
+My answer before running Python:
+
+- Subject `👍🏽 Thanks for joining` is **21 characters** by Python `len()` (Unicode code points).
+- Human-visible grapheme count is **20**.
+- The emoji `👍🏽` looks like one character but is two code points: `0x1f44d` and `0x1f3fd`.
+
+Proof run in Python:
+
+```text
+21
+['0x1f44d', '0x1f3fd']
+```
+
+My decision: keep Python `len()` as the rule for subject and preview length. No grapheme-counting library is needed; the rule stays simple and consistent.
+
+Step 7 Modify decision: a subject line with leading spaces before `Subject:` is rejected. The line must start exactly with `Subject:`. This keeps subject formatting consistent and predictable.
