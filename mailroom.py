@@ -19,6 +19,37 @@ def check_subject(issue_text):
     return problems
 
 
+def check_issue(issue_text):
+    problems = []
+    problems.extend(check_subject(issue_text))
+
+    preview = None
+    for line in issue_text.splitlines():
+        if line.startswith("Preview:"):
+            preview = line[len("Preview:"):].strip()
+            break
+    if preview is None:
+        problems.append("preview is missing")
+    elif len(preview) > 90:
+        problems.append("preview is too long")
+
+    if "{{first_name}}" not in issue_text:
+        problems.append("greeting is missing")
+
+    link_count = issue_text.count("](https://") + issue_text.count("](http://")
+    if link_count != 1:
+        problems.append("issue needs exactly one link")
+
+    lines = [line.strip() for line in issue_text.strip().splitlines()]
+    if not (
+        len(lines) >= 2
+        and lines[-2].startswith("You're getting this because")
+        and "Unsubscribe: {{unsubscribe_url}}" in lines[-1]
+    ):
+        problems.append("footer is missing")
+    return problems
+
+
 def read_subscribers(path):
     with open(path, encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
@@ -96,5 +127,14 @@ if __name__ == "__main__":
         for group, count in count_by_group(subscribers).items():
             print(f"{group}: {count}")
         print(f"Consent: {count_with_consent(subscribers)}")
+    elif command == "check":
+        with open(sys.argv[2], encoding="utf-8") as file:
+            issue_text = file.read()
+        problems = check_issue(issue_text)
+        if problems:
+            for problem in problems:
+                print(problem)
+            raise SystemExit(1)
+        print("OK")
     elif command == "next-send":
         print(next_send_date(run_date))

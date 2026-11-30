@@ -54,3 +54,22 @@ My six subject cases and expected answers (True = no problems, False = one probl
 6. No `Subject:` line; text is `Hello, welcome to our newsletter!` -> False
 
 My decision: True maps to an empty problem list `[]`; False maps to one problem. Length counts only the subject text after `Subject:`, matching the lab sample.
+
+## Step 6 — Check the whole issue
+
+My course level: up to 13.11 (lab repeats this; no change needed).
+
+Each violated rule counts as one problem. My eight predictions:
+
+| Rule | Case | Expected problems |
+| --- | --- | --- |
+| Preview ≤90 | Preview text is 60 characters | 0 |
+| Preview ≤90 | Preview text is 95 characters | 1 |
+| Greeting `{{first_name}}` | `Hello {{first_name}}, welcome!` | 0 |
+| Greeting `{{first_name}}` | `Hello everyone, welcome!` | 1 |
+| One link | Exactly one HTTPS link | 0 |
+| One link | Two HTTPS links | 1 |
+| Two-line footer | Complete two-line footer present | 0 |
+| Two-line footer | No greeting and no footer | 2 |
+
+Assumption used to write these tests: plain-text `Unsubscribe: {{unsubscribe_url}}` in the footer is not a link; only markdown links count. The lab says an `http://` link also counts as a link.
