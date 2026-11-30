@@ -39,7 +39,7 @@ def test_recent_subscribers_count_is_7():
 
 def test_recent_subscribers_include_2026_10_21():
     recent = subscribers_since(SUBSCRIBERS, 30, date(2026, 11, 20))
-    assert any(subscriber["joined_on"] == "2026-10-21" for subscriber in recent)
+    assert any(subscriber.joined_on == date(2026, 10, 21) for subscriber in recent)
 
 
 def test_next_send_after_2026_11_20():

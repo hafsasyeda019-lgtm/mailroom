@@ -162,3 +162,34 @@ src\mailroom\checks.py:16:12 - error: Type "Literal[7]" is not assignable to ret
   "Literal[7]" is not assignable to "list[str]" (reportReturnType)
 1 error, 0 warnings, 0 informations
 ```
+
+## Step 10 — A subscriber is a thing
+
+My course level: up to 14.3.
+
+Prediction for `print(subscriber)` after making a `Subscriber` dataclass for Ayesha Khan:
+
+```text
+Subscriber(first_name='Ayesha', last_name='Khan', email='ayesha.khan@example.com', group='tea-curious', ...)
+```
+
+Reason: a dataclass generates a readable `__repr__()` showing the class name and field names with values.
+
+Predictions about the new class pieces:
+
+- `@dataclass` writes `__init__()`, `__repr__()`, and `__eq__()` for me.
+- `self` holds the current object being created or used.
+- `@property` lets me write `issue.links` instead of `issue.links()`.
+- `personalize("Ayesha")` changes `{{first_name}}` to `Ayesha` and leaves `{{unsubscribe_url}}` unchanged.
+
+Actual `print(subscriber)`:
+
+```text
+Subscriber(first_name='Ayesha', last_name='Khan', email='ayesha.khan@example.com', group='tea-curious', joined_on=datetime.date(2026, 9, 14), consent='waitlist form')
+```
+
+My prediction was correct in concept: `@dataclass` generated `__repr__()`, showing the class name and every field value.
+
+`links` is a property because it is information about the Issue (`issue.links`, no parentheses). `personalize` is a method because it performs an action needing a name (`issue.personalize("Ayesha")`).
+
+Step 10 Modify prediction: `subscriber.full_name` should be `"Ayesha Khan"` — first name, one space, last name.

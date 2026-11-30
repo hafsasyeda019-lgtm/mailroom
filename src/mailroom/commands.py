@@ -43,7 +43,7 @@ def main() -> None:
         print(f"Consent: {count_with_consent(subscribers)}")
     elif command == "check":
         issues = read_issue(sys.argv[2])
-        problems = check_issue(issues)
+        problems = check_issue(issues.text)
         if problems:
             for problem in problems:
                 print(problem)
