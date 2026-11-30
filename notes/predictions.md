@@ -33,3 +33,9 @@ My course level: up to 13.10 (confirmed by me).
 - Will Mailroom crash on `2026-02-30`? Yes, because it is not a valid calendar date.
 - Predicted last error line: `ValueError: day is out of range for month`.
 - Predicted function named: the date-parsing code, `date.fromisoformat()` or our date-parsing function, depending on how the code is written.
+
+## Step 4 — Real tests
+
+My course level: up to 13.11 (confirmed by me).
+
+- Predicted number of tests after moving checks into pytest, one per behavior: 6.
