@@ -14,7 +14,7 @@ from .subscribers import (
 )
 
 
-def parse_args(args):
+def parse_args(args: list[str]) -> tuple[str, date, int | None, date | None]:
     command = args[0]
     run_date = date.today()
     since_days = None
@@ -29,7 +29,7 @@ def parse_args(args):
     return command, run_date, since_days, since_date
 
 
-def main():
+def main() -> None:
     command, run_date, since_days, since_date = parse_args(sys.argv[1:])
     if command == "subscribers":
         subscribers = read_subscribers("data/subscribers.csv")

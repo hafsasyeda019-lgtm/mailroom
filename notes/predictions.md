@@ -125,3 +125,40 @@ My prediction before moving files:
 4. Tests that only check behavior should still pass once their imports are updated.
 
 Main reason: the package structure and module paths are changing, not the actual functionality.
+
+## Step 9 — A date that was really text
+
+My course level: up to 14.2.
+
+Prediction before running the broken test:
+
+- Passing `"2026-11-20"` as the run date will likely cause a **crash**, not just a wrong answer.
+- The 30-day function expects a Python `date` object, but a string is passed instead.
+- A wrong answer is worse because it can go unnoticed and mislead users; a crash is easier to detect and debug.
+
+Actual error seen:
+
+```text
+TypeError: unsupported operand type(s) for -: 'str' and 'datetime.timedelta'
+src\mailroom\subscribers.py:30: TypeError
+```
+
+Pyright found it before runtime:
+
+```text
+tests\test_mailroom.py:58:40 - error: Argument of type "Literal['2026-11-20']" cannot be assigned to parameter "run_date" of type "date" in function "subscribers_since"
+  "Literal['2026-11-20']" is not assignable to "date" (reportArgumentType)
+1 error, 0 warnings, 0 informations
+```
+
+My decision: fix the call, not the type hint. Use `date.fromisoformat("2026-11-20")` to make a real `date` object and keep `run_date: date`.
+
+Step 9 Modify prediction: if a function promised `list[str]` returns `7`, pyright will report a type error like `Type "Literal[7]" is not assignable to return type "list[str]"`, with the line number.
+
+Actual pyright output in the temporary copy:
+
+```text
+src\mailroom\checks.py:16:12 - error: Type "Literal[7]" is not assignable to return type "list[str]"
+  "Literal[7]" is not assignable to "list[str]" (reportReturnType)
+1 error, 0 warnings, 0 informations
+```

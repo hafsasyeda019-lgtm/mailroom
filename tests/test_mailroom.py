@@ -52,3 +52,8 @@ def test_next_send_after_2026_12_07():
 
 def test_exact_since_2026_10_01():
     assert len(subscribers_since_date(SUBSCRIBERS, date(2026, 10, 1))) == 12
+
+
+def test_text_run_date_is_converted_with_fromisoformat():
+    recent = subscribers_since(SUBSCRIBERS, 30, date.fromisoformat("2026-11-20"))
+    assert len(recent) == 7

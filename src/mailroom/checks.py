@@ -1,4 +1,4 @@
-def check_subject(issue_text):
+def check_subject(issue_text: str) -> list[str]:
     problems = []
     subject = None
     subject_line = 1
@@ -16,7 +16,7 @@ def check_subject(issue_text):
     return problems
 
 
-def check_issue(issue_text):
+def check_issue(issue_text: str) -> list[str]:
     problems = []
     problems.extend(check_subject(issue_text))
     numbered_lines = list(enumerate(issue_text.splitlines(), start=1))
