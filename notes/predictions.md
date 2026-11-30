@@ -112,3 +112,16 @@ Proof run in Python:
 My decision: keep Python `len()` as the rule for subject and preview length. No grapheme-counting library is needed; the rule stays simple and consistent.
 
 Step 7 Modify decision: a subject line with leading spaces before `Subject:` is rejected. The line must start exactly with `Subject:`. This keeps subject formatting consistent and predictable.
+
+## Step 8 — One file per job
+
+My course level: up to 14.1.
+
+My prediction before moving files:
+
+1. Tests that import functions directly from `mailroom.py` will break because their import paths change when functions move into separate modules.
+2. Tests that import constants or shared data may need new import paths.
+3. Tests that run CLI commands may break because the entry-point location changes.
+4. Tests that only check behavior should still pass once their imports are updated.
+
+Main reason: the package structure and module paths are changing, not the actual functionality.

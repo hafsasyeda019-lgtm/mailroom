@@ -1,4 +1,4 @@
-from mailroom import check_issue
+from mailroom.checks import check_issue
 
 
 FOOTER = (

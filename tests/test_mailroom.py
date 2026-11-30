@@ -1,10 +1,10 @@
 from datetime import date
 
-from mailroom import (
+from mailroom.dates import next_send_date
+from mailroom.subscribers import (
     count_by_group,
     count_subscribers,
     count_with_consent,
-    next_send_date,
     read_subscribers,
     subscribers_since,
     subscribers_since_date,
