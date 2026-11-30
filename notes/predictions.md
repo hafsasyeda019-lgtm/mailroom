@@ -15,3 +15,13 @@ My course level: up to 13.8 (confirmed by me).
 - gift-buyers: 8
 - daily-drinkers: 8
 - Subscribers who gave consent: 20
+
+## Step 2 — Who is new, and when do we send?
+
+My course level: up to 13.9 (confirmed by me).
+
+- Run date used for predictions: 2026-11-20.
+- Does someone who joined on 2026-10-21 count in the last 30 days? Yes.
+- Subscribers who joined in the last 30 days (hand count): 7.
+- First Monday of December 2026: 2026-12-07.
+- First Monday of the following month: 2027-01-04.

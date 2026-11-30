@@ -1,5 +1,6 @@
 import csv
 import sys
+from datetime import date, timedelta
 
 
 def read_subscribers(path):
@@ -26,10 +27,58 @@ def count_with_consent(subscribers):
     return count
 
 
+def subscribers_since(subscribers, days, run_date):
+    since = run_date - timedelta(days=days)
+    recent = []
+    for subscriber in subscribers:
+        if date.fromisoformat(subscriber["joined_on"]) >= since:
+            recent.append(subscriber)
+    return recent
+
+
+def subscribers_since_date(subscribers, since_date):
+    exact = []
+    for subscriber in subscribers:
+        if date.fromisoformat(subscriber["joined_on"]) >= since_date:
+            exact.append(subscriber)
+    return exact
+
+
+def next_send_date(run_date):
+    if run_date.month == 12:
+        year, month = run_date.year + 1, 1
+    else:
+        year, month = run_date.year, run_date.month + 1
+    first = date(year, month, 1)
+    return first + timedelta(days=(7 - first.weekday()) % 7)
+
+
+def parse_args(args):
+    command = args[0]
+    run_date = date.today()
+    since_days = None
+    since_date = None
+    for index in range(1, len(args)):
+        if args[index] == "--run-date":
+            run_date = date.fromisoformat(args[index + 1])
+        elif args[index] == "--since-days":
+            since_days = int(args[index + 1])
+        elif args[index] == "--since":
+            since_date = date.fromisoformat(args[index + 1])
+    return command, run_date, since_days, since_date
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "subscribers":
+    command, run_date, since_days, since_date = parse_args(sys.argv[1:])
+    if command == "subscribers":
         subscribers = read_subscribers("data/subscribers.csv")
+        if since_days is not None:
+            subscribers = subscribers_since(subscribers, since_days, run_date)
+        elif since_date is not None:
+            subscribers = subscribers_since_date(subscribers, since_date)
         print(f"Total subscribers: {count_subscribers(subscribers)}")
         for group, count in count_by_group(subscribers).items():
             print(f"{group}: {count}")
         print(f"Consent: {count_with_consent(subscribers)}")
+    elif command == "next-send":
+        print(next_send_date(run_date))
