@@ -73,3 +73,21 @@ Each violated rule counts as one problem. My eight predictions:
 | Two-line footer | No greeting and no footer | 2 |
 
 Assumption used to write these tests: plain-text `Unsubscribe: {{unsubscribe_url}}` in the footer is not a link; only markdown links count. The lab says an `http://` link also counts as a link.
+
+Step 6 Modify decision: I chose Option 2 for line numbers — `greeting is missing (line 7)`.
+
+Choices I identified as not explicitly written in `docs/email-rules.md`:
+
+- Counting both HTTP and HTTPS Markdown links.
+- Treating a plain-text unsubscribe placeholder as valid footer text.
+- Choosing the exact wording and format of error messages.
+- Deciding how line numbers should appear beside problems.
+
+How to catch assumptions before writing tests:
+
+- Read the requirements carefully.
+- Separate written rules from our own interpretations.
+- Ask questions when something is unclear.
+- Confirm expected behavior before creating tests.
+
+Key lesson: Tests should verify agreed requirements, not silently turn our assumptions into rules.
