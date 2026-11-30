@@ -3,6 +3,22 @@ import sys
 from datetime import date, timedelta
 
 
+def check_subject(issue_text):
+    problems = []
+    subject = None
+    for line in issue_text.splitlines():
+        if line.startswith("Subject:"):
+            subject = line[len("Subject:"):].strip()
+            break
+    if subject is None:
+        problems.append("subject is missing")
+    elif subject == "":
+        problems.append("subject is empty")
+    elif len(subject) > 50:
+        problems.append("subject is too long")
+    return problems
+
+
 def read_subscribers(path):
     with open(path, encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))

@@ -14,6 +14,7 @@ A command-line tool for one coffee newsletter. It reads subscribers, checks an i
 - Never use a real person's email address. Use only `@example.com` and `@resend.dev` for practice.
 - Commit and push after every step.
 - Behaviors first: I give the expected answers. Write them as checks, show them failing, then write the code.
+- I decide the test cases and their answers. Never change an expected answer to make a test pass.
 - Never read today's date inside the logic. Pass the run date in.
 - Checks are now pytest tests: one named test per behavior.
 - Do not overwrite existing files. Ask before deleting or replacing anything.
