@@ -64,59 +64,7 @@ Install the project dependencies:
 uv sync
 ```
 
-## Usage
 
-Mailroom provides the following commands.
-
-### View subscriber information
-
-```bash
-uv run mailroom subscribers
-```
-
-### Filter recent subscribers
-
-```bash
-uv run mailroom subscribers --since-days 30
-```
-
-You can also filter subscribers from a specific date:
-
-```bash
-uv run mailroom subscribers --since 2026-10-01
-```
-
-### Import new signups
-
-```bash
-uv run mailroom import path/to/signups.csv
-```
-
-Use strict mode to stop at the first invalid record:
-
-```bash
-uv run mailroom import path/to/signups.csv --strict
-```
-
-### Check a newsletter issue
-
-```bash
-uv run mailroom check path/to/issue.md
-```
-
-### Calculate the next send date
-
-```bash
-uv run mailroom next-send
-```
-
-## Running Tests
-
-Run the test suite with:
-
-```bash
-uv run pytest
-```
 
 ## Author
 
