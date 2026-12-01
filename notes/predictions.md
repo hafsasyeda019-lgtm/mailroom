@@ -252,3 +252,26 @@ Predictions (recorded before tests/code):
 My prediction: both rules can live in the Pydantic model, as long as the run date is explicitly supplied for the second rule.
 
 Actual result: we implemented them as our own meaning rules in `imports.py` (`check_meaning`), matching the lab's "model checks shape; our own rules check meaning". The run date is passed in. With `--run-date 2026-11-20`: accepted Maria, Kofi, Ines; rejected Sara (non-example/resend domain) and Tom (future joined_on), plus Omar/Lena/Hana for shape/field reasons. User explicitly confirmed updating the two old Step 11 test expectations.
+
+## Step 13 — One bad row, 999 good ones
+
+My course level: up to 14.6.
+
+Predictions (recorded before tests/code):
+
+| Problem | Stop everything | Report and carry on |
+| --- | --- | --- |
+| No file | Yes | No |
+| Wrong columns | Yes | No |
+| Bad date in one row | No | Yes |
+| Gmail address | No | Yes |
+| Issue with two links | No | Yes |
+
+Reason: missing file / wrong columns mean we cannot trust the input shape at all; bad rows or rule violations can be reported with row/field while keeping good rows.
+
+Step 13 expected answers (user confirmed before tests):
+
+1. With Kofi normalization, `import new-signups.csv --run-date 2026-11-20` gives **3 good / 5 problems** (Maria, Kofi, Ines accepted).
+2. Problem format: `row 3, email: email domain is not allowed` — include CSV row number (header row 1, first data row 2), field name, short reason, consistent format.
+3. Missing file and wrong columns: **one plain sentence, no traceback, exit 2**.
+4. `--strict`: stop at the **first problem**, exit **1**. Without `--strict`, report all row problems.

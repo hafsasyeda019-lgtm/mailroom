@@ -3,7 +3,7 @@ from datetime import date
 
 from .checks import check_issue
 from .dates import next_send_date
-from .imports import import_signups
+from .imports import ImportInputError, import_signups
 from .issue import read_issue
 from .subscribers import (
     count_by_group,
@@ -31,6 +31,7 @@ def parse_args(args: list[str]) -> tuple[str, date, int | None, date | None]:
 
 
 def main() -> None:
+    strict = "--strict" in sys.argv[1:]
     command, run_date, since_days, since_date = parse_args(sys.argv[1:])
     if command == "subscribers":
         subscribers = read_subscribers("data/subscribers.csv")
@@ -51,10 +52,16 @@ def main() -> None:
             raise SystemExit(1)
         print("OK")
     elif command == "import":
-        accepted, rejected = import_signups(sys.argv[2], run_date)
+        try:
+            accepted, problems = import_signups(sys.argv[2], run_date, strict=strict)
+        except ImportInputError as error:
+            print(str(error))
+            raise SystemExit(2)
         for subscriber in accepted:
             print(f"accepted: {subscriber.first_name} {subscriber.last_name}")
-        for row, reason in rejected:
-            print(f"rejected: {row['first_name']} {row['last_name']} - {reason}")
+        for problem in problems:
+            print(problem)
+        if problems:
+            raise SystemExit(1)
     elif command == "next-send":
         print(next_send_date(run_date))
