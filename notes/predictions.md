@@ -234,3 +234,21 @@ rejected: Hana Sato - Input should be a valid date or datetime, invalid characte
 My accepted/rejected predictions matched. Rejected reasons come from Pydantic `ValidationError.errors()[0]["msg"]` (we chose to report the first error message).
 
 Step 11 Modify decision (user confirmed): normalize harmless capitalization and spacing differences in group names before validating; keep allowed group list strict after normalization. Example: `" Gift Buyers "` -> `gift-buyers`. `"Gift Customers"` is still rejected. I explicitly confirmed changing Kofi to accepted and adding the two tests.
+
+## Step 12 — What the model let through
+
+My course level: up to 14.5.
+
+Predictions (recorded before tests/code):
+
+1. Email must use `@example.com` or `@resend.dev`.
+   - Can it live inside the Pydantic model? Yes.
+   - Why? It is a rule about the email field itself. A Pydantic field validator can check whether the email ends with one of the allowed domains and reject it otherwise.
+
+2. Signup date must not be in the future relative to the run date.
+   - Can it live inside the Pydantic model? Yes, but the model needs to know the run date.
+   - Why? The model can compare `joined_on` with the supplied run date and reject future dates. Passing the run date in makes validation predictable and testable, instead of secretly depending on today's date.
+
+My prediction: both rules can live in the Pydantic model, as long as the run date is explicitly supplied for the second rule.
+
+Actual result: we implemented them as our own meaning rules in `imports.py` (`check_meaning`), matching the lab's "model checks shape; our own rules check meaning". The run date is passed in. With `--run-date 2026-11-20`: accepted Maria, Kofi, Ines; rejected Sara (non-example/resend domain) and Tom (future joined_on), plus Omar/Lena/Hana for shape/field reasons. User explicitly confirmed updating the two old Step 11 test expectations.

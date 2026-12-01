@@ -51,7 +51,7 @@ def main() -> None:
             raise SystemExit(1)
         print("OK")
     elif command == "import":
-        accepted, rejected = import_signups(sys.argv[2])
+        accepted, rejected = import_signups(sys.argv[2], run_date)
         for subscriber in accepted:
             print(f"accepted: {subscriber.first_name} {subscriber.last_name}")
         for row, reason in rejected:
