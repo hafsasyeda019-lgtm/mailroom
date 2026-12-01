@@ -3,6 +3,7 @@ from datetime import date
 
 from .checks import check_issue
 from .dates import next_send_date
+from .imports import import_signups
 from .issue import read_issue
 from .subscribers import (
     count_by_group,
@@ -49,5 +50,11 @@ def main() -> None:
                 print(problem)
             raise SystemExit(1)
         print("OK")
+    elif command == "import":
+        accepted, rejected = import_signups(sys.argv[2])
+        for subscriber in accepted:
+            print(f"accepted: {subscriber.first_name} {subscriber.last_name}")
+        for row, reason in rejected:
+            print(f"rejected: {row['first_name']} {row['last_name']} - {reason}")
     elif command == "next-send":
         print(next_send_date(run_date))

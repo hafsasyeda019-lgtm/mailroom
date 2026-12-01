@@ -1,15 +1,15 @@
 import csv
 from datetime import date, timedelta
 
-from .subscriber import Subscriber
+from .subscriber import Subscriber, SubscriberRecord
 
 
-def read_subscribers(path: str) -> list[Subscriber]:
+def read_subscribers(path: str) -> list[SubscriberRecord]:
     subscribers = []
     with open(path, encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
             subscribers.append(
-                Subscriber(
+                SubscriberRecord(
                     row["first_name"],
                     row["last_name"],
                     row["email"],
@@ -21,18 +21,18 @@ def read_subscribers(path: str) -> list[Subscriber]:
     return subscribers
 
 
-def count_subscribers(subscribers: list[Subscriber]) -> int:
+def count_subscribers(subscribers: list[SubscriberRecord]) -> int:
     return len(subscribers)
 
 
-def count_by_group(subscribers: list[Subscriber]) -> dict[str, int]:
+def count_by_group(subscribers: list[SubscriberRecord]) -> dict[str, int]:
     groups = {"tea-curious": 0, "gift-buyers": 0, "daily-drinkers": 0}
     for subscriber in subscribers:
         groups[subscriber.group] += 1
     return groups
 
 
-def count_with_consent(subscribers: list[Subscriber]) -> int:
+def count_with_consent(subscribers: list[SubscriberRecord]) -> int:
     count = 0
     for subscriber in subscribers:
         if subscriber.consent != "":
@@ -41,8 +41,8 @@ def count_with_consent(subscribers: list[Subscriber]) -> int:
 
 
 def subscribers_since(
-    subscribers: list[Subscriber], days: int, run_date: date
-) -> list[Subscriber]:
+    subscribers: list[SubscriberRecord], days: int, run_date: date
+) -> list[SubscriberRecord]:
     since = run_date - timedelta(days=days)
     recent = []
     for subscriber in subscribers:
@@ -52,8 +52,8 @@ def subscribers_since(
 
 
 def subscribers_since_date(
-    subscribers: list[Subscriber], since_date: date
-) -> list[Subscriber]:
+    subscribers: list[SubscriberRecord], since_date: date
+) -> list[SubscriberRecord]:
     exact = []
     for subscriber in subscribers:
         if subscriber.joined_on >= since_date:

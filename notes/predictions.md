@@ -193,3 +193,44 @@ My prediction was correct in concept: `@dataclass` generated `__repr__()`, showi
 `links` is a property because it is information about the Issue (`issue.links`, no parentheses). `personalize` is a method because it performs an action needing a name (`issue.personalize("Ayesha")`).
 
 Step 10 Modify prediction: `subscriber.full_name` should be `"Ayesha Khan"` — first name, one space, last name.
+
+## Step 11 — Marketing sent a messy file
+
+My course level: up to 14.4.
+
+Model rules: email looks like an address, group is one of `tea-curious` / `gift-buyers` / `daily-drinkers`, date is real ISO `YYYY-MM-DD`, consent not empty.
+
+My predictions for `data/new-signups.csv` (recorded before running import/tests):
+
+**Accepted:**
+
+- Maria
+- Sara
+- Tom
+- Ines
+
+**Rejected:**
+
+- Omar
+- Lena
+- Kofi
+- Hana
+
+Not verified by running the import command yet.
+
+Actual `uv run mailroom import data/new-signups.csv` result:
+
+```text
+accepted: Maria Lopez
+accepted: Sara Ali
+accepted: Tom Lee
+accepted: Ines Costa
+rejected: Omar Farooq - value is not a valid email address: An email address must have an @-sign.
+rejected: Lena Weber - Value error, consent is empty
+rejected: Kofi Mensah - Input should be 'tea-curious', 'gift-buyers' or 'daily-drinkers'
+rejected: Hana Sato - Input should be a valid date or datetime, invalid character in year
+```
+
+My accepted/rejected predictions matched. Rejected reasons come from Pydantic `ValidationError.errors()[0]["msg"]` (we chose to report the first error message).
+
+Step 11 Modify decision (user confirmed): normalize harmless capitalization and spacing differences in group names before validating; keep allowed group list strict after normalization. Example: `" Gift Buyers "` -> `gift-buyers`. `"Gift Customers"` is still rejected. I explicitly confirmed changing Kofi to accepted and adding the two tests.

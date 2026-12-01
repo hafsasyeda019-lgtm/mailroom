@@ -1,7 +1,7 @@
 from datetime import date
 
 from mailroom.issue import read_issue
-from mailroom.subscriber import Subscriber
+from mailroom.subscriber import SubscriberRecord
 
 
 def test_issue_01_has_one_link():
@@ -18,7 +18,7 @@ def test_personalize_replaces_first_name_only():
 
 
 def test_subscriber_full_name():
-    subscriber = Subscriber(
+    subscriber = SubscriberRecord(
         "Ayesha",
         "Khan",
         "ayesha.khan@example.com",
